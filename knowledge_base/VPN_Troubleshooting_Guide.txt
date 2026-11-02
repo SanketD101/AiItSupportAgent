@@ -1,0 +1,124 @@
+# VPN Troubleshooting Guide
+
+**Document Type:** IT Support Knowledge Base  
+**Category:** Network & VPN Support  
+**Purpose:** Troubleshooting common VPN connectivity issues.
+
+## 1. VPN Not Connecting
+
+**Issue:** User is unable to establish a VPN connection.
+
+**Possible Causes:**
+- Internet connectivity issues.
+- Incorrect VPN credentials.
+- VPN server unavailable.
+- VPN client outdated.
+- Firewall restrictions.
+
+**Troubleshooting Steps:**
+1. Check internet connectivity.
+2. Verify VPN username and password.
+3. Restart the VPN client.
+4. Disconnect and reconnect to the VPN.
+5. Restart the computer.
+6. Check whether the VPN server is operational.
+7. Contact IT Support if the issue persists.
+
+## 2. VPN Connected but No Internet Access
+
+**Issue:** VPN shows connected, but the user cannot access websites or internal applications.
+
+**Possible Causes:**
+- DNS configuration issues.
+- Network routing problems.
+- Proxy configuration issues.
+- VPN gateway problems.
+
+**Troubleshooting Steps:**
+1. Disconnect and reconnect to VPN.
+2. Check whether normal internet access works without VPN.
+3. Restart the browser.
+4. Run `ipconfig /flushdns` in Command Prompt.
+5. Verify proxy settings.
+6. Contact Network Support if the issue persists.
+
+## 3. VPN Connection Keeps Disconnecting
+
+**Issue:** VPN connection drops frequently.
+
+**Possible Causes:**
+- Unstable internet connection.
+- Network timeout.
+- Outdated VPN client.
+- Firewall or security restrictions.
+
+**Troubleshooting Steps:**
+1. Check internet stability.
+2. Restart the router if applicable.
+3. Restart the VPN client.
+4. Update the VPN application.
+5. Check whether the issue occurs on another network.
+6. Escalate to Network Support if unresolved.
+
+## 4. VPN Authentication Failed
+
+**Issue:** VPN login fails even when the user attempts to connect with their credentials.
+
+**Possible Causes:**
+- Incorrect username or password.
+- Expired password.
+- Account locked.
+- MFA authentication failure.
+- VPN access permissions missing.
+
+**Troubleshooting Steps:**
+1. Verify the username and password.
+2. Check whether the account is locked or expired.
+3. Complete MFA authentication.
+4. Reset the password through the approved company process if required.
+5. Contact IT Support to verify VPN access permissions.
+
+## 5. Unable to Access Internal Company Applications
+
+**Issue:** VPN is connected, but SharePoint, SAP, internal websites, or network drives are inaccessible.
+
+**Possible Causes:**
+- Missing network permissions.
+- DNS resolution issues.
+- Incorrect VPN profile.
+- Internal application server unavailable.
+
+**Troubleshooting Steps:**
+1. Confirm VPN connection status.
+2. Check whether other internal applications are accessible.
+3. Verify the application URL.
+4. Check network permissions.
+5. Restart the VPN connection.
+6. Escalate to the respective application or Network Support team.
+
+## 6. VPN Troubleshooting Escalation
+
+If the above steps do not resolve the issue, collect the following information before escalation:
+
+- User ID
+- VPN client name and version
+- Error message or error code
+- Date and time of failure
+- Internet connectivity status
+- VPN connection logs
+- Troubleshooting steps already performed
+
+**Important:** Do not share VPN passwords, MFA codes, or authentication tokens with anyone.
+
+## 7. IT Support Agent Instructions
+
+When a user reports a VPN issue:
+
+1. Identify the VPN problem based on the user's description.
+2. Classify the issue into the appropriate category.
+3. Set priority based on business impact.
+4. Retrieve the relevant troubleshooting instructions from the knowledge base.
+5. Provide step-by-step troubleshooting guidance.
+6. Ask the user whether the issue is resolved.
+7. If unresolved, recommend escalation to Network Support.
+8. Obtain human approval before performing any system-level changes.

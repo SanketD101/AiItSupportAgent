@@ -1,0 +1,9 @@
+Computer Performance Troubleshooting Guide
+
+1. Restart your computer.
+2. Check Task Manager for applications
+   consuming high CPU or memory.
+3. Close unnecessary applications.
+4. Check available disk space.
+5. Install pending operating system updates.
+6. Contact IT support if the issue persists.

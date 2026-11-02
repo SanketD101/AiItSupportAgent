@@ -1,0 +1,147 @@
+# Outlook Troubleshooting Guide
+
+**Document Type:** IT Support Knowledge Base  
+**Category:** IT Support  
+**Subcategory:** Microsoft Outlook  
+**Purpose:** Troubleshooting common Outlook issues.
+
+## 1. Outlook Not Opening
+
+**Issue:** Microsoft Outlook does not launch or gets stuck on the loading screen.
+
+**Possible Causes:**
+- Corrupted Outlook profile.
+- Faulty add-ins.
+- Pending Office updates.
+- Damaged Outlook installation.
+
+**Troubleshooting Steps:**
+1. Restart the computer.
+2. Open Task Manager and close all Outlook processes.
+3. Start Outlook in Safe Mode using `outlook.exe /safe`.
+4. Disable recently installed add-ins.
+5. Check for Microsoft Office updates.
+6. Repair Microsoft Office if the issue persists.
+7. Contact IT Support if unresolved.
+
+## 2. Outlook Not Sending or Receiving Emails
+
+**Issue:** Emails are stuck in the Outbox or new emails are not received.
+
+**Possible Causes:**
+- Internet connectivity issues.
+- Outlook working offline.
+- Mailbox storage full.
+- Incorrect account configuration.
+- Exchange server issues.
+
+**Troubleshooting Steps:**
+1. Check internet connectivity.
+2. Verify that Work Offline mode is disabled.
+3. Check the Outbox for stuck emails.
+4. Verify mailbox storage availability.
+5. Restart Outlook.
+6. Check Microsoft 365 service status.
+7. Contact IT Support if the issue persists.
+
+## 3. Outlook Running Slowly
+
+**Issue:** Outlook takes a long time to open, search, or send emails.
+
+**Possible Causes:**
+- Large mailbox size.
+- Too many add-ins.
+- Large Outlook data files.
+- High system resource usage.
+- Outdated Outlook application.
+
+**Troubleshooting Steps:**
+1. Restart Outlook.
+2. Close unnecessary applications.
+3. Disable unnecessary Outlook add-ins.
+4. Archive old emails.
+5. Check available system memory.
+6. Install pending Office updates.
+7. Contact IT Support if performance does not improve.
+
+## 4. Outlook Search Not Working
+
+**Issue:** Outlook cannot find emails even when they exist in the mailbox.
+
+**Possible Causes:**
+- Windows Search indexing issues.
+- Corrupted search index.
+- Incorrect search filters.
+- Outlook synchronization issues.
+
+**Troubleshooting Steps:**
+1. Verify search keywords and filters.
+2. Restart Outlook.
+3. Check whether Outlook indexing is complete.
+4. Open Windows Indexing Options.
+5. Verify Microsoft Outlook is included in indexing locations.
+6. Rebuild the search index with IT Support assistance if required.
+
+## 5. Outlook Keeps Asking for Password
+
+**Issue:** Outlook repeatedly prompts the user to enter their credentials.
+
+**Possible Causes:**
+- Expired password.
+- Authentication token issues.
+- Incorrect credentials.
+- Microsoft 365 authentication problems.
+- Corrupted Windows credentials.
+
+**Troubleshooting Steps:**
+1. Verify internet connectivity.
+2. Confirm that the account password is valid.
+3. Complete MFA authentication if prompted.
+4. Restart Outlook.
+5. Check Microsoft 365 account status.
+6. Contact IT Support if authentication prompts continue.
+
+## 6. Outlook Calendar Not Syncing
+
+**Issue:** Calendar events are missing or not synchronizing across devices.
+
+**Possible Causes:**
+- Synchronization issues.
+- Incorrect account configuration.
+- Network connectivity problems.
+- Exchange service issues.
+
+**Troubleshooting Steps:**
+1. Check internet connectivity.
+2. Restart Outlook.
+3. Verify the correct account is selected.
+4. Check calendar synchronization settings.
+5. Compare calendar events in Outlook Web.
+6. Contact IT Support if synchronization fails.
+
+## 7. Outlook Troubleshooting Escalation
+
+If the issue remains unresolved, collect the following information:
+
+- User ID
+- Outlook version
+- Operating system
+- Exact error message or screenshot
+- Issue description
+- Date and time of occurrence
+- Troubleshooting steps performed
+- Whether Outlook Web is working
+
+**Security Note:** Never request or share user passwords, MFA codes, or authentication tokens.
+
+## 8. IT Support Agent Instructions
+
+When a user reports an Outlook issue:
+
+1. Identify and classify the Outlook problem.
+2. Determine the priority based on business impact.
+3. Retrieve relevant troubleshooting instructions from the knowledge base.
+4. Provide step-by-step troubleshooting guidance.
+5. Ask whether the issue is resolved.
+6. If unresolved, recommend escalation to Messaging or IT Support.
+7. Obtain human approval before performing system-level changes.
