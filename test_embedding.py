@@ -6,7 +6,7 @@ load_dotenv()
 
 embeddings = OpenAIEmbeddings(
     model=os.getenv("OPENAI_EMBEDDINGS_MODEL"),
-    openai_api_key=os.getenv("OPENAI_API_KEY")
+    api_key=os.getenv("OPENAI_API_KEY")
 )
 query = "How do I reset my password?"
 query_embedding = embeddings.embed_query(query)
