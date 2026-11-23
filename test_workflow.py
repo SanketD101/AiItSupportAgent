@@ -1,16 +1,21 @@
 from app.graph.workflow import app
 from app.graph.node import generate_response
 from app.graph.retriever import retrieve_knowledge
-
-# initial_state = {
-#     "user_query": "Hello, how are you?"}
+from app.graph.node import validate_retrieval
 
 initial_state = {
-    "user_query": "my computer is running slow and I need help fixing it."}
+    "user_query": "Not able to book meeting room"}
 
-response = app.invoke(initial_state)
-print("Workflow Response:")
-print(response)
+# initial_state = {
+#     "user_query": "My computer is running slow.","retrieved_documents":[ {
+#             "content": "Computer Performance Troubleshooting Guide\n\n1. Restart your computer.\n2. Check Task Manager...",
+#             "source": "computer.txt",
+#             "score": 0.85
+#         }]}
+# # print(response)
+
+# response = validate_retrieval(initial_state)
+# print(response)
 
 # response = retrieve_knowledge(initial_state)
 # print("Knowledge Retrieval Response:",response)
@@ -20,3 +25,6 @@ print(response)
 
 # response = retrieve_knowledge(initial_state)
 # print("Knowledge Retrieval Response:",response)
+
+result = app.invoke(initial_state)
+print(result)

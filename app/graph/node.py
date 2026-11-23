@@ -4,6 +4,8 @@ from app.graph.state import ITSupportState
 from langchain_openai import ChatOpenAI
 from app.graph.schema import TicketClassification
 from dotenv import load_dotenv
+from app.graph.schema import RetrievalEvaluation 
+import json
 import os
 
 load_dotenv()
@@ -79,26 +81,18 @@ def classify_ticket(state : ITSupportState) -> ITSupportState:
         "requires_approval": llm_response.requires_approval
     }
 
-# KNOWLEDGE_BASE = "knowledge_base"
+from app.graph.vector_store import retrieve_document
 
-# def retrieve_knowledge(state: ITSupportState)->str:
-#     """
-#     Retrieves relevant knowledge from the knowledge base based on the user's query.
-#     """
-#     query = state['user_query']
-#     documents = []
-#     for filename in os.listdir(KNOWLEDGE_BASE):
-#         file_path = os.path.join(KNOWLEDGE_BASE, filename)
-#         # print(f"Checking file: {file_path}")
+def retrieve_knowedge(state: ITSupportState)->str:
+    query = state['user_query']
+    category = state['category']
+    result = retrieve_document(query=query,category=category,k=3)
+    document = []
 
-#         with open(file_path, 'r') as file:
-#             content = file.read()
-#         keywords = filename.replace('_', ' ').replace('.txt', '')
-#         # print(f"Content of {filename}: {content[:100]}...")  # Print first 100 characters for brevity
-#         if any(word in keywords for word in query.split()):
-#             documents.append(content)
-        
-#     return {"retrieved_documents": documents}
+    for doc,score in result:
+        document.append({
+        "content":doc.page_content, "score":score, "source":doc.metadata['source']})
+    return {"retrieve_document":document}
 
 def generate_response(state: ITSupportState) -> str:
     query = state["user_query"]
@@ -122,3 +116,48 @@ def generate_response(state: ITSupportState) -> str:
     """
     response = llm.invoke([("system","You are an enterprise IT support assistant."),("human",prompt)])
     return {"generated_response": response.content}
+
+retrieval_evaluation = llm.with_structured_output(RetrievalEvaluation)
+
+def validate_retrieval(state : ITSupportState)->str:
+    query = state['user_query']
+    response = state['retrieved_documents']
+    system_prompt = """
+    You are an IT knowledge retrieval evaluator.
+
+    Your task is to evaluate whether the retrieved documents
+    contain useful information to answer the employee's query.
+
+    Rules:
+    1. Compare the employee query with the retrieved documents.
+    2. Check whether the documents address the actual issue.
+    3. Do not mark a document relevant just because it contains
+    similar words.
+    4. If the documents do not provide enough information,
+    mark is_relevant as False.
+    5. Return high, medium, or low confidence based on your
+    evaluation.
+    6. Explain your decision briefly in the reason field.
+    """
+    human_prompt = f"""
+    Employee query:
+    {query}
+
+    Retrieved documents:
+    {json.dumps(response, indent=2)}
+    """
+    retrieval_evaluation = llm.with_structured_output(RetrievalEvaluation)
+    result = retrieval_evaluation.invoke([("system",system_prompt),("human",human_prompt)])
+    return {"confidance":result.confidance,"is_relavent":result.is_relavent,"reason":result.reason}
+
+def escalate_to_support(state : ITSupportState)->dict:
+    query = state["user_query"]
+
+    return {
+        "generated_response": (
+            "I couldn't find sufficient information in the IT "
+            "knowledge base to answer your request reliably. "
+            "Please contact IT support for further assistance. "
+            f"Your reported issue: {query}"
+        )
+    }

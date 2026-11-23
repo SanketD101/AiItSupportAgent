@@ -15,3 +15,10 @@ def route_request(state: ITSupportState) -> str:
         return "retrieve_knowledge"
 
     return "generate_response"
+
+
+def route_after_validation(state:ITSupportState)->str :
+    """route to the generate output base on condition"""
+    if state['is_relavent']==True :
+        return "generate_response"
+    return "escalate_to_support"

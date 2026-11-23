@@ -16,6 +16,12 @@ class ITSupportState(TypedDict):
     requires_action: bool
     requires_approval: bool
 
+    #validate retrival
+    confidance:list[str]
+    is_relavent : bool
+    reason :str
+
+
     # Knowledge retrieval
     retrieved_documents: list[str]
 
@@ -23,5 +29,5 @@ class ITSupportState(TypedDict):
     proposed_action: str
     approval_status: str
 
-    # Final response
+    # Final response 
     generated_response: str
