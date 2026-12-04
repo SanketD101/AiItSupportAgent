@@ -4,7 +4,7 @@ from app.graph.retriever import retrieve_knowledge
 from app.graph.node import validate_retrieval
 
 initial_state = {
-    "user_query": "Not able to book meeting room"}
+    "user_query": "Can you check the status of my ticket INC10245?"}
 
 # initial_state = {
 #     "user_query": "My computer is running slow.","retrieved_documents":[ {

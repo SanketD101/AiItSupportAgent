@@ -148,7 +148,7 @@ def validate_retrieval(state : ITSupportState)->str:
     """
     retrieval_evaluation = llm.with_structured_output(RetrievalEvaluation)
     result = retrieval_evaluation.invoke([("system",system_prompt),("human",human_prompt)])
-    return {"confidance":result.confidance,"is_relavent":result.is_relavent,"reason":result.reason}
+    return {"confidence":result.confidence,"is_relevent":result.is_relevent,"reason":result.reason}
 
 def escalate_to_support(state : ITSupportState)->dict:
     query = state["user_query"]

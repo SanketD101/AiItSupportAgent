@@ -1,4 +1,7 @@
 from typing import TypedDict
+from typing import Annotated
+from langgraph.graph import add_messages
+from langchain_core.messages import AnyMessage
 
 
 class ITSupportState(TypedDict):
@@ -11,14 +14,16 @@ class ITSupportState(TypedDict):
     priority: str
     intent: str
 
+    messages: Annotated[list[AnyMessage],add_messages]
+
     # Routing decisions
     requires_rag: bool
     requires_action: bool
     requires_approval: bool
 
     #validate retrival
-    confidance:list[str]
-    is_relavent : bool
+    confidence:str
+    is_relevent : bool
     reason :str
 
 

@@ -18,6 +18,6 @@ class TicketClassification(BaseModel):
 
 
 class RetrievalEvaluation(BaseModel):
-    confidance:Literal["low","high","medium"]
-    is_relavent : bool
+    confidence:Literal["low","high","medium"]
+    is_relevent : bool
     reason :str

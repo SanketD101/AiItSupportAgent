@@ -19,6 +19,6 @@ def route_request(state: ITSupportState) -> str:
 
 def route_after_validation(state:ITSupportState)->str :
     """route to the generate output base on condition"""
-    if state['is_relavent']==True :
+    if state['is_relevent']==True :
         return "generate_response"
     return "escalate_to_support"
